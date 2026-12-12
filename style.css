@@ -1,0 +1,469 @@
+/* ===== RESET & VARIABLES ===== */
+:root {
+  --bg-cream: #faf7f2;
+  --bg-card: #ffffff;
+  --primary-dark: #2c1e16;
+  --accent-amber: #b87333;
+  --accent-hover: #965a22;
+  --text-main: #2c1e16;
+  --text-muted: #6b5b51;
+  --border-light: #e2d9ce;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+html,
+body {
+  background-color: transparent;
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(250, 247, 242, 0.78);
+  z-index: -1;
+  pointer-events: none;
+}
+.audio-btn {
+  background-color: var(--primary-dark);
+  color: #f3e5d0;
+  border: 1px solid var(--accent-amber);
+  padding: 0.45rem 0.9rem;
+  border-radius: 5px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.audio-btn:hover,
+.audio-btn[aria-pressed="true"] {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft cream overlay so dark text stays readable over the moving video */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(250, 247, 242, 0.82);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Keep main content layers above the video & overlay */
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* ===== HEADER & FLEXBOX NAVBAR ===== */
+header {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+  padding: 1rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #f3e5d0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: var(--accent-amber);
+  color: #ffffff;
+}
+
+
+/* ===== MAIN LAYOUT ===== */
+main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 2rem 5%;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  color: var(--primary-dark);
+}
+
+h1 {
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--accent-amber);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--accent-amber);
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+}
+
+/* ===== HOME PAGE (index.html) ===== */
+.hero {
+  background: linear-gradient(rgba(44, 30, 22, 0.72), rgba(44, 30, 22, 0.72)),
+              url(whiskycafebanner1.jpg) center/cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 5rem 2rem;
+  border-radius: 10px;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.8rem;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 1rem auto 1.8rem;
+  color: #f3e5d0;
+  font-size: 1.1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card-body h3 {
+  margin-bottom: 0.5rem;
+}
+
+.promo-bar {
+  background-color: var(--primary-dark);
+  color: #f3e5d0;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.imagemap-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.imagemap-box img {
+  margin: 1rem auto 0;
+  border-radius: 6px;
+  max-width: 800px;
+  width: 100%;
+}
+
+/* ===== OUR STORY PAGE (about.html) ===== */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.story-box, .process-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 1.75rem;
+  border-radius: 8px;
+}
+
+.process-box ol {
+  margin-left: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.process-box li {
+  margin-bottom: 0.6rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.team-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.team-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* ===== MENU PAGE (menu.html) ===== */
+.menu-banner {
+  background-color: #efe7dc;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  border-left: 5px solid var(--accent-amber);
+  margin-bottom: 2rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+thead {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+}
+
+tbody tr:hover {
+  background-color: #faf4ec;
+}
+
+/* ===== RESERVATIONS PAGE (contact.html) ===== */
+.reservation-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-light);
+  padding: 1.75rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.panel ol {
+  margin-left: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #cbbba8;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.map-frame {
+  width: 100%;
+  height: 230px;
+  border: 0;
+  border-radius: 6px;
+  margin-top: 0.75rem;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background-color: var(--primary-dark);
+  color: #e6d8c7;
+  padding: 2rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.social-links {
+  list-style: none;
+  display: flex;
+  gap: 1.2rem;
+}
+
+.social-links a:hover {
+  color: var(--accent-amber);
+}
+
+/* ===== RESPONSIVE MEDIA QUERIES (TABLET & MOBILE) ===== */
+@media (max-width: 900px) {
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reservation-layout,
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav ul {
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}

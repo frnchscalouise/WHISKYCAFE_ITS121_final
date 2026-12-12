@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Whisky Cafe | Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<video autoplay muted loop playsinline class="bg-video">
+  <source src="windowshadow.mp4" type="video/mp4">
+</video>
+
+  <header>
+    <a href="index.html" class="logo">WHISKY CAFE</a>
+    <nav aria-label="Primary Navigation">
+      <ul>
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="about.html">OUR STORY</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li><a href="contact.html">RESERVATIONS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Artisanal Blends &amp; Homebaked Pastries </h1>
+      <p>Slow-roasted specialty coffees, barrel-aged cold brews, and fresh-baked pastries in an intimate neighborhood setting.</p>
+      <a href="menu.html" class="btn">Explore Our Menu</a>
+    </section>
+
+    <section>
+      <h2>Whisky Favorites</h2>
+      <div class="grid-3">
+        <article class="card">
+          <img src="matchalatte.jpg" alt="Matcha Latte">
+          <div class="card-body">
+            <h3>Matcha Latte</h3>
+            <p>Hand-whisked Japanese matcha folded into silky milk with delicate notes of toasted vanilla and sweet cream.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="strawberrymatcha.jpg" alt="Strawberry Matcha Latte">
+          <div class="card-body">
+            <h3>Strawberry Matcha Latte</h3>
+            <p>Velvety ceremonial matcha poured over sweet strawberry purée and creamy milk with notes of fresh berries.</p>
+          </div>
+        </article>
+
+        <article class="card">
+		<img src="dcc.jpg" alt="Dubai Chewy Cookie">
+          <div class="card-body">
+		  <h3> Dubai Chewy Cookie</h3>
+		  <p> Soft-baked chocolate cookie stuffed with creamy pistachio spread and crisp toasted kataifi pastry for a rich, crunchy-chewy bite. </p>
+         </div>
+		 </article>
+		 
+		 </div>
+    </section>
+
+    <section>
+      <div class="promo-bar"> STUDENT DISCOUNT ON WEEKDAYS: 15% OFF ALL SIGNATURE BREWS &amp; PASTRY COMBO (2:00 PM – 5:00 PM)
+      </div>
+
+      <div class="imagemap-box">
+        <h2>Explore Our Cafe Zones</h2>
+        <p>Click the left side of the photo to view our <strong>Menu</strong>, or click the right side to <strong>Reserve a Table</strong>.</p>
+        <img src="seating.jpg"
+             alt="Whisky Cafe Interior Zones"
+             usemap="#cafe-zones"
+             width="800"
+             height="450">
+        <map name="cafe-zones">
+          <area shape="rect" coords="0,0,400,450" href="menu.html" alt="Coffee Bar and Pastries Menu">
+          <area shape="rect" coords="401,0,800,450" href="contact.html" alt="Lounge Seating and Reservations">
+        </map>
+      </div>
+    </section>
+  </main>
+  <audio id="cafe-audio" loop preload="none">
+    <source src="cafemusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <button type="button" id="audio-toggle" class="audio-btn" aria-pressed="false">
+    Play Music
+  </button>
+
+  <script>
+    const audio = document.getElementById('cafe-audio');
+    const toggleBtn = document.getElementById('audio-toggle');
+
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          toggleBtn.textContent = 'Mute Music';
+          toggleBtn.setAttribute('aria-pressed', 'true');
+        }).catch(() => {
+          toggleBtn.textContent = 'Play Music';
+        });
+      } else {
+        audio.pause();
+        toggleBtn.textContent = 'Play Music';
+        toggleBtn.setAttribute('aria-pressed', 'false');
+      }
+    });
+  </script>
+
+  <footer>
+    <div>
+      <strong>Whisky Cafe</strong> &bull; 124 Legazpi Street, Makati City &bull; Open Daily 7:00 AM – 10:00 PM
+    </div>
+    <ul class="social-links">
+      <li><a href="https://instagram.com">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">TikTok</a></li>
+    </ul>
+  </footer>
+</body>
+</html>
